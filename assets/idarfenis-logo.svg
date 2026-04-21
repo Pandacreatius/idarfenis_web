@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1086 507" role="img" aria-labelledby="title desc">
+  <title id="title">Logo Idarfenis</title>
+  <desc id="desc">Logotipo de Idarfenis con isotipo IF, nombre de marca y lema Since 1950.</desc>
+  <g fill="#1b3348">
+    <path d="M388 39h107v171h-34V71h-73z"/>
+    <path d="M388 110h74v32h-74z"/>
+    <path d="M398 178h64v32h-64z"/>
+    <path d="M582 39h109v32h-75v40h74v31h-74v68h-34z"/>
+  </g>
+  <rect x="522" y="39" width="34" height="171" fill="#14a8aa"/>
+  <text x="26" y="396" fill="#14a8aa" font-family="Georgia, 'Times New Roman', serif" font-size="209" letter-spacing="1">IDA</text>
+  <text x="425" y="396" fill="#1b3348" font-family="Georgia, 'Times New Roman', serif" font-size="209" letter-spacing="1">RFENIS</text>
+  <text x="379" y="460" fill="#1b3348" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-style="italic" letter-spacing="12">Since 1950</text>
+</svg>

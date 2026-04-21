@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDARFENIS | Soluciones Químicas Industriales Since 1950</title>
+<meta name="description" content="IDARFENIS — Proveedor líder de productos químicos industriales para calzado, limpieza, hostelería y marroquinería. Calidad profesional desde 1950. Solicita tu pedido online.">
+<meta name="keywords" content="productos químicos industriales, cremas para calzado, disolventes industriales, limpieza profesional, hostelería, marroquinería, IDARFENIS">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --teal:#14a8aa;
+    --navy:#1b3348;
+    --navy-dark:#13293c;
+    --white:#F3F9F9;
+    --black:#181C1C;
+    --teal-light:#e8f7f8;
+    --teal-mid:#5bbcc2;
+    --border:#d4eced;
+    --nav-surface:#f7fbfb;
+  }
+  body{font-family:'Montserrat',sans-serif;color:var(--black);background:var(--white);min-width:320px}
+
+  /* NAV */
+  nav{background:rgba(247,251,251,0.96);backdrop-filter:blur(14px);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:92px;position:sticky;top:0;z-index:100;gap:1.75rem;border-bottom:1px solid rgba(27,51,72,0.1);box-shadow:0 12px 30px rgba(19,41,60,0.08);overflow:hidden}
+  .nav-logo{display:flex;align-items:center;flex-shrink:0}
+  .nav-logo img{display:block;width:auto;max-width:100%;height:64px;object-fit:contain}
+  .nav-toggle{display:none}
+  .nav-toggle-btn{display:none}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:rgba(27,51,72,0.72);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s}
+  .nav-links a:hover{color:var(--teal)}
+  .nav-links a.active{color:var(--teal)}
+  .nav-cart{background:var(--navy);color:#fff;border:none;padding:10px 20px;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;cursor:pointer;text-transform:uppercase}
+  .nav-cart:hover{background:var(--teal)}
+  .nav-toggle-btn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(27,51,72,0.14);background:#fff;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 24px rgba(19,41,60,0.08)}
+  .nav-toggle-btn span{display:block;width:18px;height:2px;background:var(--navy);border-radius:999px;position:relative;transition:transform 0.25s ease,opacity 0.25s ease}
+  .nav-toggle-btn span::before,.nav-toggle-btn span::after{content:'';position:absolute;left:0;width:18px;height:2px;background:var(--navy);border-radius:999px;transition:transform 0.25s ease,top 0.25s ease,bottom 0.25s ease}
+  .nav-toggle-btn span::before{top:-6px}
+  .nav-toggle-btn span::after{bottom:-6px}
+  .nav-toggle:checked + .nav-toggle-btn span{background:transparent}
+  .nav-toggle:checked + .nav-toggle-btn span::before{top:0;transform:rotate(45deg)}
+  .nav-toggle:checked + .nav-toggle-btn span::after{bottom:0;transform:rotate(-45deg)}
+
+  /* HERO */
+  .hero{background:var(--navy);padding:5rem 3rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;min-height:480px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;right:-60px;top:-60px;width:400px;height:400px;border:80px solid rgba(51,161,167,0.08);border-radius:50%}
+  .hero::after{content:'';position:absolute;right:80px;bottom:-100px;width:200px;height:200px;border:40px solid rgba(51,161,167,0.06);border-radius:50%}
+  .hero-badge{display:inline-block;background:rgba(51,161,167,0.15);color:var(--teal);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;margin-bottom:1.5rem;border-left:3px solid var(--teal)}
+  .hero h1{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:700;color:#fff;line-height:1.15;margin-bottom:1.5rem}
+  .hero h1 span{color:var(--teal)}
+  .hero p{color:rgba(255,255,255,0.65);font-size:14px;line-height:1.8;margin-bottom:2rem;font-weight:300;max-width:440px}
+  .hero-cta{display:flex;gap:1rem;align-items:center}
+  .btn-primary{background:var(--teal);color:#fff;padding:14px 32px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+  .btn-primary:hover{background:var(--teal-mid)}
+  .btn-outline{background:transparent;color:#fff;padding:13px 28px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;border:1px solid rgba(255,255,255,0.3);cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+  .btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+  .hero-stats{display:flex;gap:2.5rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1)}
+  .stat{display:flex;flex-direction:column}
+  .stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:#fff}
+  .stat-label{font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+  .hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+  .hero-logo-big{text-align:center;width:min(100%,380px)}
+  .hero-wordmark{display:flex;flex-direction:column;align-items:center;gap:0.7rem}
+  .brand-wordmark{font-family:'Playfair Display',serif;font-size:5.3rem;line-height:0.9;letter-spacing:1px;color:#fff}
+  .brand-wordmark .brand-accent{color:var(--teal)}
+  .brand-since{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;letter-spacing:0.55rem;color:rgba(255,255,255,0.72);padding-left:0.55rem}
+  .quality-ring{width:260px;height:260px;border-radius:50%;border:1px solid rgba(51,161,167,0.25);display:flex;align-items:center;justify-content:center;margin:0 auto}
+  .quality-ring-inner{width:200px;height:200px;border-radius:50%;border:1px solid rgba(51,161,167,0.4);display:flex;align-items:center;justify-content:center;background:rgba(51,161,167,0.05);padding:1.25rem}
+  .hero-editorial{padding:1.5rem 3rem 0;background:var(--navy)}
+  .hero-editorial-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:2rem;align-items:center}
+  .hero-editorial-copy-panel{max-width:560px;color:#fff;padding:1rem 0}
+  .hero-editorial-frame{justify-self:end;width:min(100%,360px);background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:26px;padding:0.9rem;box-shadow:0 24px 50px rgba(7,15,22,0.22)}
+  .hero-editorial-frame img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:18px}
+  .eyebrow{display:inline-flex;align-items:center;gap:0.5rem;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:0.9rem}
+  .hero-editorial-copy-panel h3{font-family:'Playfair Display',serif;font-size:1.85rem;line-height:1.08;margin-bottom:0.75rem}
+  .hero-editorial-copy-panel p{font-size:12px;line-height:1.8;color:rgba(255,255,255,0.76);max-width:430px}
+
+  /* CATEGORIES */
+  .section{padding:4rem 3rem}
+  .section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3rem}
+  .section-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy)}
+  .section-title span{color:var(--teal)}
+  .section-link{font-size:11px;font-weight:600;color:var(--teal);letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;cursor:pointer}
+  .section-link:hover{color:var(--navy)}
+
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+  .cat-card{background:#fff;border:1px solid var(--border);padding:2rem 1.5rem;cursor:pointer;transition:all 0.25s;position:relative;overflow:hidden}
+  .cat-card::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+  .cat-card:hover{border-color:var(--teal);transform:translateY(-4px)}
+  .cat-card:hover::before{transform:scaleX(1)}
+  .cat-icon{width:48px;height:48px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+  .cat-icon svg{width:24px;height:24px;stroke:var(--teal)}
+  .cat-card h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:0.5rem}
+  .cat-card p{font-size:11px;color:#888;line-height:1.7;font-weight:400}
+  .cat-count{position:absolute;top:1rem;right:1rem;font-size:10px;font-weight:600;color:var(--teal);background:var(--teal-light);padding:3px 8px;letter-spacing:0.5px}
+
+  /* PRODUCTS */
+  .products-section{background:#fff;padding:4rem 3rem}
+  .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .prod-card{border:1px solid var(--border);background:var(--white);position:relative;cursor:pointer;transition:all 0.25s;overflow:hidden}
+  .prod-card:hover{border-color:var(--teal);transform:translateY(-6px);box-shadow:0 12px 32px rgba(51,161,167,0.12)}
+  .prod-badge{position:absolute;top:1rem;left:1rem;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;z-index:2}
+  .badge-new{background:var(--teal);color:#fff}
+  .badge-popular{background:var(--navy);color:#fff}
+  .badge-pro{background:var(--black);color:#fff}
+  .prod-img{height:220px;background:linear-gradient(135deg,var(--teal-light) 0%,#e0f2f3 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .prod-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,51,72,0.02),rgba(27,51,72,0.18))}
+  .prod-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .prod-body{padding:1.5rem}
+  .prod-cat{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:0.4rem}
+  .prod-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.6rem;line-height:1.3}
+  .prod-desc{font-size:11px;color:#888;line-height:1.7;margin-bottom:1.2rem;font-weight:300}
+  .prod-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid var(--border)}
+  .prod-price{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy)}
+  .prod-price small{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:400;color:#aaa;display:block;margin-bottom:2px}
+  .btn-buy{background:var(--teal);color:#fff;border:none;padding:9px 20px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background 0.2s;display:flex;align-items:center;gap:6px}
+  .btn-buy:hover{background:var(--navy)}
+  .btn-buy svg{width:13px;height:13px;fill:#fff}
+
+  /* TRUST */
+  .trust-bar{background:var(--navy);padding:2.5rem 3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+  .trust-item{}
+  .trust-icon{font-size:1.6rem;margin-bottom:0.5rem;display:block;color:var(--teal)}
+  .trust-title{font-size:12px;font-weight:600;color:#fff;letter-spacing:0.5px;margin-bottom:4px}
+  .trust-text{font-size:10px;color:rgba(255,255,255,0.45);font-weight:300}
+
+  /* STORY */
+  .story-section{padding:4.5rem 3rem;background:#fff}
+  .story-layout{display:grid;grid-template-columns:0.74fr 1.26fr;gap:2rem;align-items:center}
+  .story-media{display:flex;justify-content:center}
+  .story-photo-main{width:min(100%,320px);border-radius:26px;overflow:hidden;box-shadow:0 22px 48px rgba(19,41,60,0.12);border:10px solid #fff}
+  .story-photo-main img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+  .story-card{background:linear-gradient(180deg,#f8fbfb 0%,#eef7f7 100%);padding:2.25rem;border-radius:28px;border:1px solid var(--border)}
+  .story-card h2{font-family:'Playfair Display',serif;font-size:2.35rem;line-height:1.05;color:var(--navy);margin-bottom:1rem}
+  .story-card p{font-size:13px;line-height:1.9;color:#55636f;margin-bottom:1rem}
+  .story-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0.9rem;margin-top:1.6rem}
+  .story-step{background:#fff;border-radius:18px;padding:1rem;border:1px solid var(--border)}
+  .story-step strong{display:block;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--teal);margin-bottom:0.45rem}
+  .story-step span{font-size:12px;line-height:1.6;color:var(--navy)}
+
+  /* DATA */
+  .insights-section{padding:4.5rem 3rem;background:linear-gradient(180deg,#142838 0%,#1b3348 100%);color:#fff}
+  .insights-top{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:2rem}
+  .insights-top h2{font-family:'Playfair Display',serif;font-size:2.2rem;line-height:1.08;max-width:520px}
+  .insights-top p{max-width:420px;color:rgba(255,255,255,0.68);font-size:13px;line-height:1.8}
+  .insights-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:1.5rem}
+  .insight-panel{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:1rem 1.2rem}
+  .chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem}
+  .chart-header h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+  .chart-shell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.45rem;width:100%;max-width:560px;margin:0 auto}
+  .chart-bars-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
+  .chart-bars{display:flex;align-items:flex-end;justify-content:center;gap:0.85rem;height:126px;padding:0;border-bottom:1px solid rgba(255,255,255,0.08);width:min(100%,500px);margin:0 auto}
+  .chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:0.4rem}
+  .chart-bar{width:100%;max-width:68px;border-radius:18px 18px 8px 8px;background:linear-gradient(180deg,var(--teal) 0%,#0c7d85 100%);box-shadow:0 18px 36px rgba(20,168,170,0.22)}
+  .chart-bar.is-dark{background:linear-gradient(180deg,#91d8d8 0%,#2d7080 100%)}
+  .chart-value{font-family:'Playfair Display',serif;font-size:1rem;line-height:1}
+  .chart-labels{display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;width:min(100%,500px);margin:0.35rem auto 0}
+  .chart-label{font-size:9px;letter-spacing:0.9px;text-transform:uppercase;color:rgba(255,255,255,0.58);text-align:center;line-height:1.35}
+  .chart-radar{display:grid;place-items:center;order:-1;justify-self:center;width:100%}
+  .radar-ring{position:relative;width:136px;height:136px;border-radius:50%;background:
+    radial-gradient(circle at center, rgba(20,168,170,0.18) 0 24%, transparent 24% 42%, rgba(255,255,255,0.06) 42% 43%, transparent 43% 60%, rgba(255,255,255,0.06) 60% 61%, transparent 61% 78%, rgba(255,255,255,0.06) 78% 79%, transparent 79% 100%),
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    border:1px solid rgba(255,255,255,0.08)}
+  .radar-ring::before{content:'';position:absolute;inset:18px;border-radius:50%;border:1px dashed rgba(185,251,251,0.22)}
+  .radar-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+  .radar-core strong{font-family:'Playfair Display',serif;font-size:1.75rem;color:#fff;line-height:1}
+  .radar-core span{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:#b9fbfb;margin-top:0.28rem}
+  .radar-pulse{position:absolute;border-radius:999px;background:var(--teal);box-shadow:0 0 0 8px rgba(20,168,170,0.14)}
+  .pulse-a{width:11px;height:11px;left:36px;top:28px}
+  .pulse-b{width:10px;height:10px;right:24px;top:54px;background:#91d8d8}
+  .pulse-c{width:13px;height:13px;right:40px;bottom:26px}
+  .pulse-d{width:9px;height:9px;left:28px;bottom:40px;background:#91d8d8}
+  .metric-list{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .metric-card{background:rgba(255,255,255,0.05);border-radius:22px;padding:1.2rem;border:1px solid rgba(255,255,255,0.08)}
+  .metric-card strong{display:block;font-family:'Playfair Display',serif;font-size:2rem;color:#fff}
+  .metric-card span{display:block;font-size:11px;line-height:1.7;color:rgba(255,255,255,0.66);margin-top:0.3rem}
+  .insight-note{margin-top:0.35rem;font-size:10px;color:rgba(255,255,255,0.55);text-align:center;max-width:560px}
+
+  /* SEO SECTION */
+  .seo-section{padding:4rem 3rem;background:var(--teal-light);display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .seo-text h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:1rem}
+  .seo-text h2 em{color:var(--teal);font-style:normal}
+  .seo-text p{font-size:13px;color:#555;line-height:1.9;margin-bottom:1rem;font-weight:300}
+  .seo-features{list-style:none;display:flex;flex-direction:column;gap:0.8rem}
+  .seo-features li{font-size:12px;color:var(--navy);font-weight:500;display:flex;align-items:center;gap:0.8rem}
+  .seo-features li::before{content:'';width:6px;height:6px;background:var(--teal);flex-shrink:0}
+  .seo-data{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .seo-stat{background:#fff;padding:1.5rem;border-left:4px solid var(--teal)}
+  .seo-stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--navy);line-height:1}
+  .seo-stat-label{font-size:10px;color:#888;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+  /* CTA */
+  .cta-section{padding:4.5rem 3rem;background:#fff}
+  .cta-wrap{position:relative;overflow:hidden;border-radius:32px;padding:3rem;background:linear-gradient(120deg,#133041 0%,#1b3348 48%,#14a8aa 120%);display:grid;grid-template-columns:1.1fr 0.9fr;gap:2rem;align-items:center}
+  .cta-wrap::before{content:'';position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,0.08)}
+  .cta-copy{position:relative;z-index:1}
+  .cta-copy h2{font-family:'Playfair Display',serif;font-size:2.5rem;line-height:1.05;color:#fff;margin-bottom:1rem;max-width:560px}
+  .cta-copy p{font-size:14px;line-height:1.85;color:rgba(255,255,255,0.76);max-width:520px}
+  .cta-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.75rem}
+  .btn-light{background:#fff;color:var(--navy);border:none;padding:14px 26px;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.28);padding:13px 24px;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+  .cta-side{position:relative;z-index:1;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:1.5rem}
+  .cta-side strong{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#b9fbfb;margin-bottom:0.75rem}
+  .cta-side ul{list-style:none;display:flex;flex-direction:column;gap:0.85rem}
+  .cta-side li{font-size:12px;line-height:1.7;color:rgba(255,255,255,0.8);padding-bottom:0.85rem;border-bottom:1px solid rgba(255,255,255,0.12)}
+  .cta-side li:last-child{border-bottom:none;padding-bottom:0}
+  .cta-image-card{margin-top:1.25rem;background:rgba(255,255,255,0.06);padding:0.75rem;border-radius:22px;border:1px solid rgba(255,255,255,0.12)}
+  .cta-image-card img{width:100%;aspect-ratio:5/4;object-fit:cover;display:block;border-radius:16px}
+
+  /* FOOTER */
+  footer{background:var(--black);padding:3rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem}
+  .footer-wordmark{display:flex;flex-direction:column;gap:0.55rem}
+  .footer-wordmark .brand-wordmark{font-size:3.2rem;line-height:0.95}
+  .footer-wordmark .brand-since{font-size:0.95rem;color:rgba(255,255,255,0.6);letter-spacing:0.45rem;padding-left:0.45rem}
+  .footer-brand p{font-size:11px;color:rgba(255,255,255,0.4);line-height:1.8;margin-top:1rem;font-weight:300;max-width:220px}
+  .footer-contact{font-size:10px;color:rgba(255,255,255,0.4);margin-top:1rem;line-height:1.8}
+  .footer-col h4{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:1rem}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+  .footer-col ul li a{font-size:11px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;font-weight:300;cursor:pointer}
+  .footer-col ul li a:hover{color:#fff}
+  .footer-bottom{background:rgba(255,255,255,0.04);padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center}
+  .footer-bottom p{font-size:10px;color:rgba(255,255,255,0.25);letter-spacing:0.5px}
+  .footer-cert{display:flex;gap:1rem;align-items:center}
+  .cert-badge{font-size:9px;font-weight:700;letter-spacing:1px;color:var(--teal);border:1px solid rgba(51,161,167,0.3);padding:3px 8px}
+
+  @media (max-width:980px){
+    nav{height:auto;padding:1rem 1.25rem;flex-wrap:wrap}
+    .nav-logo img{height:52px}
+    .nav-links{order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:1rem}
+    .hero{grid-template-columns:1fr;padding:4rem 1.5rem 3rem}
+    .hero-editorial{padding:1rem 1.5rem 0}
+    .hero-editorial-grid,.story-layout,.insights-grid,.cta-wrap{grid-template-columns:1fr}
+    .hero p{max-width:none}
+    .quality-ring{width:100%;max-width:280px;height:auto;aspect-ratio:1}
+    .quality-ring-inner{width:78%;height:78%}
+    .section,.products-section,.seo-section,footer,.footer-bottom{padding-left:1.5rem;padding-right:1.5rem}
+    .cat-grid,.prod-grid,.trust-bar,.seo-section,footer,.metric-list,.story-steps{grid-template-columns:1fr 1fr}
+    .brand-wordmark{font-size:4.2rem}
+    .insights-top{flex-direction:column;align-items:flex-start}
+    .chart-bars{width:min(100%,440px);gap:0.65rem}
+    .chart-labels{width:min(100%,440px);gap:0.6rem}
+  }
+
+  @media (max-width:640px){
+    nav{display:grid;grid-template-columns:1fr;justify-items:center;gap:0.8rem;padding:0.9rem 1rem 1rem;height:auto;overflow:visible}
+    .nav-logo{justify-content:center;width:100%}
+    .nav-logo img{height:54px}
+    .nav-toggle-btn{display:flex;order:2}
+    .nav-cart{order:3;width:auto;padding:8px 14px;font-size:10px;letter-spacing:0.7px}
+    .nav-links{display:none;order:4;width:min(100%,320px);background:#fff;border:1px solid rgba(27,51,72,0.1);border-radius:20px;padding:1rem;box-shadow:0 16px 32px rgba(19,41,60,0.08);flex-direction:column;align-items:center;gap:0.9rem}
+    .nav-toggle:checked ~ .nav-links{display:flex}
+    .hero,.section,.products-section,.story-section,.insights-section,.seo-section,.cta-section,footer,.footer-bottom{padding-left:1rem;padding-right:1rem}
+    .section-header,.insights-top{align-items:center;text-align:center}
+    .section-header{justify-content:center;gap:0.8rem;flex-direction:column}
+    .hero,.story-layout,.seo-section,.cta-wrap,.hero-editorial-grid,.insights-grid{justify-items:center}
+    .hero{text-align:center}
+    .hero p,.hero-editorial-copy-panel p,.story-card p,.cta-copy p,.insights-top p,.insight-note{max-width:100%;text-align:center}
+    .hero-badge,.eyebrow{justify-content:center}
+    .hero-stats{justify-content:center}
+    .hero-editorial-copy-panel,.story-card,.cta-copy,.cta-side,.seo-text{width:100%;text-align:center}
+    .hero-editorial-frame{justify-self:center}
+    .story-media,.seo-data,.footer-cert{justify-content:center}
+    .story-card,.cta-side,.insight-panel{margin-left:auto;margin-right:auto}
+    .metric-list{width:100%}
+    .seo-features{align-items:center}
+    .seo-features li{justify-content:center;text-align:center}
+    .cta-actions{justify-content:center}
+    footer{text-align:center;justify-items:center}
+    .footer-brand p,.footer-contact{max-width:100%}
+    .hero h1{font-size:2.35rem}
+    .hero-cta{flex-direction:column;align-items:stretch}
+    .hero-stats{gap:1rem;flex-wrap:wrap}
+    .cat-grid,.prod-grid,.trust-bar,.seo-section,footer,.metric-list,.story-steps{grid-template-columns:1fr}
+    .footer-bottom{flex-direction:column;gap:0.75rem;text-align:center}
+    .brand-wordmark{font-size:3rem}
+    .brand-since{font-size:0.92rem;letter-spacing:0.35rem;padding-left:0.35rem}
+    .footer-wordmark .brand-wordmark{font-size:2.5rem}
+    .hero-editorial-copy-panel h3,.story-card h2,.insights-top h2,.cta-copy h2{font-size:2rem}
+    .story-photo-main{width:min(100%,280px)}
+    .cta-wrap{padding:2rem}
+    .insight-panel{padding:0.85rem}
+    .chart-header{flex-direction:column;align-items:center;gap:0.35rem;text-align:center}
+    .chart-shell{gap:0.5rem}
+    .chart-bars{height:108px;width:100%;gap:0.4rem}
+    .chart-bar{max-width:48px;border-radius:12px 12px 6px 6px}
+    .chart-value{font-size:0.9rem}
+    .chart-labels{width:100%;gap:0.35rem}
+    .chart-label{font-size:8px;letter-spacing:0.55px;line-height:1.2;word-break:break-word}
+    .radar-ring{width:112px;height:112px}
+    .radar-core strong{font-size:1.35rem}
+    .radar-core span{font-size:8px;letter-spacing:1px}
+    .pulse-a{left:26px;top:20px}
+    .pulse-b{right:18px;top:39px}
+    .pulse-c{right:29px;bottom:19px}
+    .pulse-d{left:20px;bottom:28px}
+    .insight-note{font-size:9px}
+  }
+
+  @media (max-width:420px){
+    .chart-bars{height:92px;gap:0.3rem}
+    .chart-bar{max-width:40px}
+    .chart-value{font-size:0.82rem}
+    .chart-label{font-size:7px;letter-spacing:0.4px}
+    .radar-ring{width:98px;height:98px}
+    .radar-core strong{font-size:1.2rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <img src="assets/idar_fenis_logo-transparente.png" alt="Idarfenis">
+  </div>
+  <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="Abrir menú">
+  <label class="nav-toggle-btn" for="nav-toggle" aria-hidden="true">
+    <span></span>
+  </label>
+  <ul class="nav-links">
+    <li><a href="idarfenis_tienda_online_home.html" class="active">Inicio</a></li>
+    <li><a href="tienda.html">Tienda</a></li>
+    <li><a href="empresa.html">Empresa</a></li>
+    <li><a href="tienda.html">Catálogo</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <a class="nav-cart" href="tienda.html">Carrito (0)</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">Distribución Industrial Profesional</div>
+    <h1>Química de <span>precisión</span> para la industria</h1>
+    <p>Más de 75 años suministrando soluciones químicas de alta calidad para el sector del calzado, marroquinería, limpieza industrial y hostelería en todo el mundo.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="tienda.html">Ver catálogo</a>
+      <a class="btn-outline" href="contacto.html">Solicitar presupuesto</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">75+</span><span class="stat-label">Años de experiencia</span></div>
+      <div class="stat"><span class="stat-num">+50</span><span class="stat-label">Países clientes</span></div>
+      <div class="stat"><span class="stat-num">200+</span><span class="stat-label">Referencias en stock</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="quality-ring">
+      <div class="quality-ring-inner">
+        <div class="hero-logo-big">
+          <div class="hero-wordmark" aria-label="Idarfenis Since 1950">
+            <div class="brand-wordmark"><span class="brand-accent">IDAR</span>FENIS</div>
+            <div class="brand-since">Since 1950</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero-editorial">
+  <div class="hero-editorial-grid">
+    <div class="hero-editorial-copy-panel">
+      <div class="eyebrow">Línea Calzado y Marroquinería</div>
+      <h3>Soluciones IDARFENIS para limpiar, nutrir, proteger y realzar el acabado del cuero.</h3>
+      <p>Nuestras formulaciones están pensadas para distribuidores, fabricantes y profesionales que necesitan rendimiento constante en cremas, ceras, disolventes y productos de mantenimiento técnico.</p>
+    </div>
+    <div class="hero-editorial-frame">
+      <img src="assets/idarfenis_home_2.webp" alt="Zapato, cepillo y útiles de limpieza en composición oscura">
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <span class="trust-icon">◈</span>
+    <div class="trust-title">Envío rápido</div>
+    <div class="trust-text">Entrega en 24–48 h para pedidos nacionales</div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">◇</span>
+    <div class="trust-title">Calidad certificada</div>
+    <div class="trust-text">Formulaciones testadas bajo norma ISO</div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">◈</span>
+    <div class="trust-title">Pedidos B2B</div>
+    <div class="trust-text">Precios especiales para volumen y empresa</div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">◇</span>
+    <div class="trust-title">Soporte técnico</div>
+    <div class="trust-text">Asesoramiento especializado gratuito</div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Nuestras <span>categorías</span></h2>
+    <a class="section-link" onclick="sendPrompt('Ver todas las categorías de IDARFENIS')">Ver todas →</a>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="sendPrompt('Productos de calzado y marroquinería IDARFENIS')">
+      <span class="cat-count">29 ref.</span>
+      <div class="cat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round">
+          <path d="M2 17c0-2 1.5-3.5 4-4l8-2c2.5-.5 6 .5 8 2.5V17a1 1 0 01-1 1H3a1 1 0 01-1-1z"/>
+          <path d="M6 13V9c0-1 1-2 2-2h4l2 4"/>
+        </svg>
+      </div>
+      <h3>Calzado y Marroquinería</h3>
+      <p>Cremas, disolventes, ceras y productos de acabado para cuero y sintéticos.</p>
+    </div>
+    <div class="cat-card" onclick="sendPrompt('Artículos y complementos IDARFENIS')">
+      <span class="cat-count">42 ref.</span>
+      <div class="cat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round">
+          <rect x="2" y="7" width="20" height="14" rx="1"/>
+          <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+        </svg>
+      </div>
+      <h3>Artículos y Complementos</h3>
+      <p>Complementos industriales para procesos productivos y acabados especiales.</p>
+    </div>
+    <div class="cat-card" onclick="sendPrompt('Productos de limpieza e higiene IDARFENIS')">
+      <span class="cat-count">38 ref.</span>
+      <div class="cat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round">
+          <path d="M12 2v6M8 6l4-4 4 4"/>
+          <path d="M5 10h14l-1 10H6L5 10z"/>
+        </svg>
+      </div>
+      <h3>Limpieza e Higiene</h3>
+      <p>Detergentes, desinfectantes y soluciones de higiene para entornos exigentes.</p>
+    </div>
+    <div class="cat-card" onclick="sendPrompt('Productos de restauración y hostelería IDARFENIS')">
+      <span class="cat-count">55 ref.</span>
+      <div class="cat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round">
+          <path d="M3 11l19-9-9 19-2-8-8-2z"/>
+        </svg>
+      </div>
+      <h3>Restauración y Hostelería</h3>
+      <p>Productos específicos para hostelería, restauración y cocinas profesionales.</p>
+    </div>
+  </div>
+</section>
+
+<section class="story-section">
+  <div class="section-header">
+    <h2 class="section-title">Una historia de <span>oficio</span> y evolución</h2>
+    <span class="section-link">Storytelling de marca</span>
+  </div>
+  <div class="story-layout">
+    <div class="story-media">
+      <div class="story-photo-main">
+        <img src="assets/idar_fenis_home.webp" alt="Producto y calzado industrial en primer plano">
+      </div>
+    </div>
+    <div class="story-card">
+      <div class="eyebrow">Desde 1950</div>
+      <h2>De Elda al mercado internacional, una marca construida sobre formulación, servicio y producto útil.</h2>
+      <p>IDARFENIS lleva décadas desarrollando productos químicos para calzado, marroquinería, limpieza profesional y hostelería con una idea clara: ofrecer soluciones fiables, repetibles y adaptadas al trabajo real del cliente.</p>
+      <p>La marca combina tradición técnica, catálogo especializado y capacidad de suministro para dar respuesta tanto a reposición diaria como a necesidades específicas de acabado, higiene o mantenimiento industrial.</p>
+      <div class="story-steps">
+        <div class="story-step">
+          <strong>Origen</strong>
+          <span>Especialización histórica en formulaciones para calzado, cuero y acabados profesionales.</span>
+        </div>
+        <div class="story-step">
+          <strong>Escala</strong>
+          <span>Ampliación del catálogo con soluciones para limpieza técnica, higiene y restauración.</span>
+        </div>
+        <div class="story-step">
+          <strong>Hoy</strong>
+          <span>Un proveedor B2B que une asesoramiento, stock, documentación y atención comercial.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="products-section">
+  <div class="section-header">
+    <h2 class="section-title" style="color:var(--navy)">Productos <span>destacados</span></h2>
+    <a class="section-link" onclick="sendPrompt('Ver todos los productos de la tienda IDARFENIS')">Ver todos →</a>
+  </div>
+  <div class="prod-grid">
+
+    <!-- Producto 1 -->
+    <div class="prod-card">
+      <span class="prod-badge badge-popular">Más vendido</span>
+      <div class="prod-img">
+        <img src="https://source.unsplash.com/800x600/?shoe-care,leather,polish&sig=11" alt="Producto de cuidado del calzado y piel de Unsplash">
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">Calzado y Marroquinería</div>
+        <div class="prod-name">Crema Autobrillante Premium</div>
+        <div class="prod-desc">Formulación de alto brillo para calzado de cuero y sintético. Resistente al agua. Protege y nutre en una sola aplicación.</div>
+        <div class="prod-footer">
+          <div class="prod-price"><small>Desde</small>Consultar</div>
+          <button class="btn-buy" onclick="sendPrompt('Quiero pedir Crema Autobrillante Premium de IDARFENIS, ¿cómo lo solicito?')">
+            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+            Solicitar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Producto 2 -->
+    <div class="prod-card">
+      <span class="prod-badge badge-new">Novedad</span>
+      <div class="prod-img" style="background:linear-gradient(135deg,#e8eef7 0%,#d0daf0 100%)">
+        <img src="https://source.unsplash.com/800x600/?cleaning,disinfectant,bottles&sig=12" alt="Productos de limpieza industrial de Unsplash">
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">Limpieza e Higiene</div>
+        <div class="prod-name">Desinfectante Industrial Pro</div>
+        <div class="prod-desc">Solución desinfectante de amplio espectro para superficies industriales. Certificado para uso alimentario. Sin enjuague.</div>
+        <div class="prod-footer">
+          <div class="prod-price"><small>Desde</small>Consultar</div>
+          <button class="btn-buy" onclick="sendPrompt('Quiero información sobre el Desinfectante Industrial Pro de IDARFENIS')">
+            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+            Solicitar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Producto 3 -->
+    <div class="prod-card">
+      <span class="prod-badge badge-pro">Profesional</span>
+      <div class="prod-img" style="background:linear-gradient(135deg,#f7f0e8 0%,#f0e8d4 100%)">
+        <img src="https://source.unsplash.com/800x600/?wax,leather,craft&sig=13" alt="Cera y trabajo artesanal sobre cuero de Unsplash">
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">Calzado y Marroquinería</div>
+        <div class="prod-name">Cera Carnaúba Natural</div>
+        <div class="prod-desc">Cera natural de alta pureza para acabados de máxima calidad. Ideal para artesanía de lujo y producción en serie.</div>
+        <div class="prod-footer">
+          <div class="prod-price"><small>Desde</small>Consultar</div>
+          <button class="btn-buy" onclick="sendPrompt('Información y precio de Cera Carnaúba Natural IDARFENIS')">
+            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+            Solicitar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Producto 4 -->
+    <div class="prod-card">
+      <div class="prod-img" style="background:linear-gradient(135deg,#e8f5e8 0%,#d0edd0 100%)">
+        <img src="https://source.unsplash.com/800x600/?kitchen,cleaning,professional&sig=14" alt="Limpieza profesional para hostelería de Unsplash">
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">Restauración y Hostelería</div>
+        <div class="prod-name">Desincrustante Alimentario</div>
+        <div class="prod-desc">Elimina cal e incrustaciones en superficies de cocina y equipos de hostelería. Homologado para uso en industria alimentaria.</div>
+        <div class="prod-footer">
+          <div class="prod-price"><small>Desde</small>Consultar</div>
+          <button class="btn-buy" onclick="sendPrompt('Pedir Desincrustante Alimentario IDARFENIS para hostelería')">
+            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+            Solicitar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Producto 5 -->
+    <div class="prod-card">
+      <span class="prod-badge badge-popular">Top ventas</span>
+      <div class="prod-img" style="background:linear-gradient(135deg,#f5e8f7 0%,#e8d0ef 100%)">
+        <img src="https://source.unsplash.com/800x600/?shoe,shine,brush&sig=15" alt="Accesorios para brillo y mantenimiento de calzado de Unsplash">
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">Artículos y Complementos</div>
+        <div class="prod-name">Brillo Charol Intenso</div>
+        <div class="prod-desc">Acabado espejo para superficies charoladas. Fórmula de larga duración con protección UV. Para uso profesional e industrial.</div>
+        <div class="prod-footer">
+          <div class="prod-price"><small>Desde</small>Consultar</div>
+          <button class="btn-buy" onclick="sendPrompt('Solicitar Brillo Charol Intenso de IDARFENIS')">
+            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+            Solicitar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Producto 6 -->
+    <div class="prod-card">
+      <div class="prod-img" style="background:linear-gradient(135deg,#fae8e8 0%,#f5d0d0 100%)">
+        <img src="https://source.unsplash.com/800x600/?workshop,leather,tools&sig=16" alt="Herramientas y materiales de taller de Unsplash">
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">Calzado y Marroquinería</div>
+        <div class="prod-name">Disolvente para Figurados</div>
+        <div class="prod-desc">Disolvente específico para superficies figuradas y grabadas. Alta eficacia con baja agresividad sobre la fibra del material.</div>
+        <div class="prod-footer">
+          <div class="prod-price"><small>Desde</small>Consultar</div>
+          <button class="btn-buy" onclick="sendPrompt('Información sobre Disolvente para Figurados IDARFENIS')">
+            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+            Solicitar
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="insights-section">
+  <div class="insights-top">
+    <h2>Indicadores de demanda en las familias de producto con mayor peso comercial para IDARFENIS.</h2>
+    <p>Esta lectura resume dónde se concentra hoy la tracción comercial en líneas ligadas al cuidado del calzado, la higiene profesional y los acabados técnicos que forman parte del catálogo IDARFENIS.</p>
+  </div>
+  <div class="insights-grid">
+    <div class="insight-panel">
+      <div class="chart-header">
+        <h3>Crecimiento de líneas con mayor tracción</h3>
+        <span class="section-link" style="color:#b9fbfb">Catalogo IDARFENIS</span>
+      </div>
+      <div class="chart-shell">
+        <div class="chart-bars-panel">
+          <div class="chart-bars">
+            <div class="chart-bar-wrap">
+              <div class="chart-value">+18%</div>
+              <div class="chart-bar" style="height:72%"></div>
+            </div>
+            <div class="chart-bar-wrap">
+              <div class="chart-value">+12%</div>
+              <div class="chart-bar is-dark" style="height:58%"></div>
+            </div>
+            <div class="chart-bar-wrap">
+              <div class="chart-value">+21%</div>
+              <div class="chart-bar" style="height:82%"></div>
+            </div>
+            <div class="chart-bar-wrap">
+              <div class="chart-value">+9%</div>
+              <div class="chart-bar is-dark" style="height:46%"></div>
+            </div>
+          </div>
+          <div class="chart-labels">
+            <div class="chart-label">Limpieza profesional</div>
+            <div class="chart-label">Cuidado del cuero</div>
+            <div class="chart-label">Hostelería e higiene</div>
+            <div class="chart-label">Acabados especiales</div>
+          </div>
+        </div>
+        <div class="chart-radar">
+          <div class="radar-ring" aria-hidden="true">
+            <div class="radar-pulse pulse-a"></div>
+            <div class="radar-pulse pulse-b"></div>
+            <div class="radar-pulse pulse-c"></div>
+            <div class="radar-pulse pulse-d"></div>
+            <div class="radar-core">
+              <strong>4</strong>
+              <span>lineas clave</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="insight-note">Visual orientativo para presentar las familias de producto con mayor interés comercial dentro de la oferta IDARFENIS.</div>
+    </div>
+    <div class="metric-list">
+      <div class="metric-card">
+        <strong>73%</strong>
+        <span>de las consultas comerciales valoran recibir respuesta ágil junto a ficha técnica y orientación de uso.</span>
+      </div>
+      <div class="metric-card">
+        <strong>48 h</strong>
+        <span>es el horizonte esperado de reposición para muchos pedidos nacionales de cliente profesional.</span>
+      </div>
+      <div class="metric-card">
+        <strong>4/10</strong>
+        <span>oportunidades comerciales aparecen cuando el cliente busca unificar producto, consejo técnico y suministro.</span>
+      </div>
+      <div class="metric-card">
+        <strong>+50</strong>
+        <span>mercados atendidos refuerzan la dimensión internacional y la capacidad operativa de la marca.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEO / ABOUT -->
+<section class="seo-section">
+  <div class="seo-text">
+    <h2>Líder en química <em>industrial</em> desde hace 75 años</h2>
+    <p>IDARFENIS es un referente en el sector de productos químicos industriales para calzado, marroquinería, limpieza profesional y hostelería. Fabricamos y distribuimos a más de 50 países con la misma exigencia de calidad que nos define desde 1950.</p>
+    <p>Nuestro catálogo de más de 200 referencias está diseñado para profesionales que no aceptan compromisos en calidad ni en rendimiento.</p>
+    <ul class="seo-features">
+      <li>Formulaciones propias con control total de calidad</li>
+      <li>Distribución nacional e internacional desde Elda, Alicante</li>
+      <li>Asesoramiento técnico especializado sin coste</li>
+      <li>Condiciones especiales para distribuidores y grandes cuentas</li>
+      <li>Fichas de seguridad y documentación técnica disponibles</li>
+    </ul>
+  </div>
+  <div class="seo-data">
+    <div class="seo-stat">
+      <div class="seo-stat-num">1950</div>
+      <div class="seo-stat-label">Año de fundación</div>
+    </div>
+    <div class="seo-stat">
+      <div class="seo-stat-num">+50</div>
+      <div class="seo-stat-label">Países con presencia</div>
+    </div>
+    <div class="seo-stat">
+      <div class="seo-stat-num">200+</div>
+      <div class="seo-stat-label">Referencias en catálogo</div>
+    </div>
+    <div class="seo-stat">
+      <div class="seo-stat-num">ISO</div>
+      <div class="seo-stat-label">Calidad certificada</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-wrap">
+    <div class="cta-copy">
+      <div class="eyebrow" style="color:#b9fbfb">Propuesta Comercial</div>
+      <h2>Solicita una selección IDARFENIS adaptada a tu sector, a tu canal y al volumen que necesitas mover.</h2>
+      <p>Preparamos propuestas para distribuidores, fabricantes, almacenes, limpieza profesional y hostelería, combinando referencias del catálogo con recomendaciones de uso, formato y frecuencia de reposición.</p>
+      <div class="cta-actions">
+        <a class="btn-light" href="contacto.html">Solicitar propuesta</a>
+        <a class="btn-ghost" href="contacto.html">Hablar con asesor</a>
+      </div>
+    </div>
+    <aside class="cta-side">
+      <strong>Que podemos preparar</strong>
+      <ul>
+        <li>Selección de referencias IDARFENIS según canal: calzado, marroquinería, higiene o restauración.</li>
+        <li>Propuesta comercial orientativa por volumen, formato y rotación prevista.</li>
+        <li>Documentación técnica, fichas de seguridad y apoyo para distribuidores y clientes profesionales.</li>
+      </ul>
+      <div class="cta-image-card">
+        <img src="assets/idarfenis_home_2.webp" alt="Detalle de calzado y accesorios de cuidado en ambiente editorial">
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-wordmark" aria-label="Idarfenis Since 1950">
+      <div class="brand-wordmark"><span class="brand-accent">IDAR</span>FENIS</div>
+      <div class="brand-since">Since 1950</div>
+    </div>
+    <p>Soluciones químicas industriales de precisión para sectores exigentes. Calidad certificada desde 1950.</p>
+    <div class="footer-contact">
+      Pl. Finca Lacy — C/ El Tope C 8<br>
+      03600 Elda — Alicante, España<br>
+      tel. 965 382 151 · info@idarfenis.com
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Productos</h4>
+    <ul>
+      <li><a href="tienda.html">Calzado y Marroquinería</a></li>
+      <li><a href="tienda.html">Artículos y Complementos</a></li>
+      <li><a href="tienda.html">Limpieza e Higiene</a></li>
+      <li><a href="tienda.html">Restauración y Hostelería</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Empresa</h4>
+    <ul>
+      <li><a href="empresa.html">Quiénes somos</a></li>
+      <li><a href="empresa.html">Historia</a></li>
+      <li><a href="empresa.html">Calidad</a></li>
+      <li><a href="empresa.html">Distribuidores</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Soporte</h4>
+    <ul>
+      <li><a href="contacto.html">Solicitar presupuesto</a></li>
+      <li><a href="contacto.html">Fichas técnicas</a></li>
+      <li><a href="contacto.html">Política de envíos</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 IDARFENIS · Todos los derechos reservados · Since 1950</p>
+  <div class="footer-cert">
+    <span class="cert-badge">ISO 9001</span>
+    <span class="cert-badge">REACH</span>
+    <span class="cert-badge">B2B</span>
+  </div>
+</div>
+
+</body>
+</html>
